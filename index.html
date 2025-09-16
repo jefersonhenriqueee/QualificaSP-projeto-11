@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula dia 10_09</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="cabecalho-principal">
+            <div class="conteiner_logo">
+                <div class="logo-imagem"></div>
+                <div class="logo-texto">
+                    <h2>Logotipo</h2>
+                </div>
+            </div>
+            <div class="abc">
+                        <ul>
+                            <li><a href="cadastro.html" target="_blank">Cadastro</a></li>
+                            <li><a href="contato.html" target="_blank">Contato</a></li>
+                            <li><a href="feedback.html" target="_blank">feedback</a></li>
+                        </ul>
+            </div>
+
+    </header>
+
+    <div class="produtos">
+        <div class="produto" data-id="1">
+            <img src="pao_frances.webp" height="200">
+            <p class="info-extra" style="display:none">descrição do produto</p>
+            <div class="contaador">
+                <button onclick="alterarQuantidade(this,-1)">-</button>
+                <span class="contador">1</span>
+                <button onclick="alterarQuantidade(this,1)">+</button>
+            </div>          
+
+
+            <div class="botoes">
+                <button onclick="verDetalhes(this)">Ver detalhes</button>
+                <button onclick="adicionarAocarrinho(this)">Adicionar Carrinho</button>
+            </div>
+        </div>
+
+        <div class="produto" data-id="2">
+            <img src="pao_de_acucar.jfif" height="200">
+            <p class="info-extra" style="display:none">descrição do produto 1</p>
+            <div class="contaador">
+                <button onclick="alterarQuantidade(this,-1)">-</button>
+                <span class="contador">1</span>
+                <button onclick="alterarQuantidade(this,1)">+</button>
+            </div>
+            <div class="botoes">
+                <button onclick="verDetalhes(this)">Ver detalhes</button>
+                <button onclick="adicionarAocarrinho(this)">Adicionar Carrinho</button>
+            </div>
+        </div>
+
+        <div class="produto" data-id="3">
+            <img src="pao_de_centeio.jpg" height="200">
+            <p class="info-extra">descrição do produto 2</p>
+            <div class="contaador">
+                <button onclick="alterarQuantidade(this,-1)">-</button>
+                <span class="contador">1</span>
+                <button onclick="alterarQuantidade(this,1)">+</button>
+            </div>
+
+            <div class="botoes">
+                <button onclick="verDetalhes(this)">Ver detalhes</button>
+                <button onclick="adicionarAocarrinho(this)">Adicionar Carrinho</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="carrinho">
+        <h3>carrinho</h3>
+        <p>itens no carrinho: <span id="quantidade">0</span></p>
+        <button onclick="limparCarrinho()">Limpar Carrinho</button>
+    </div>
+
+    <script src="javascript.js"></script>
+
+</body>
+</html>

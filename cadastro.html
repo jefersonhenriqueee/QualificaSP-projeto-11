@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forms Cadastro</title>
+    <link rel="stylesheet" href="css_cadastro.css">
+
+</head>
+<body>
+    <h1>Formulário de Cadastro</h1>
+    <form>
+        <label for="nome">nome:</label><br><br>
+        <input type="text" id="nome" required><br><br>
+        <div class="erro" id="erroNome"></div>
+
+        <label for="email">email:</label><br><br>
+        <input type="email" id="email" required><br><br>
+        <div class="erro" id="erroEmail"></div>
+
+        <label for="telefone">Telefone:</label><br><br>
+        <input type="tel" id="telefone" pattern="[0-9]{12}"><br><br>
+        <div class="erro" id="erroTelefone"></div>
+
+
+        <div class="nascimento">
+            <label for="nascimento">nascimento:</label><br><br>
+            <input type="date" id="nascimento"><br><br>            
+        </div>
+
+
+        <label for="rua">rua:</label><br><br>
+        <input type="text" id="rua" required><br><br>
+        <div class="erro" id="erroRua"></div>
+
+        <div class="numero">
+            <label for="numero">numero:</label><br><br>
+            <input type="number" id="numero"><br><br>
+        </div>
+
+
+
+        <label for="bairro">bairro:</label><br><br>
+        <input type="text" id="bairro" required><br><br>
+        <div class="erro" id="erroBairro"></div>
+
+
+        <div class="numero">
+            <label for="cep">cep:</label><br><br>
+            <input type="number" id="cep" pattern="[0-9]{5}-[0-9]{3}"><br><br>
+            <div class="erro" id="erroCep"></div>
+
+        </div>
+
+
+        <div class="preferencia">
+            <label for="opcao">preferencia:</label><br><br>
+            <input type="checkbox" id="op1" name="op1" value="pao">
+            <label for="op1">🥖 Pães artesanais</label><br>
+            <input type="checkbox" id="op2" name="op2" value="doce">
+            <label for="op2">🍰 Doces e bolos</label><br>
+            <input type="checkbox" id="op1" name="op1" value="salgado">
+            <label for="op3">🥐 Salgados</label><br>
+            <input type="checkbox" id="op2" name="op2" value="diet">
+            <label for="op4">🥗 Produtos diet/light</label><br>
+            <input type="checkbox" id="op2" name="op2" value="integral">
+            <label for="op5">🌾 Produtos integrais</label><br><br>
+        </div>
+
+        <div class=promocao>
+            <label for="opcao">Aceita receber promoções por email?</label><br><br>
+            <input type="checkbox" id="op1" name="op1" value="sim">
+            <label for="op1">Sim</label><br>
+            <input type="checkbox" id="op2" name="op2" value="nao">
+            <label for="op2"> Nao</label><br><br>
+        </div>
+
+        <div class="promocao">
+            <label for="opcao">Aceita os termos de uso</label><br><br>
+            <input type="checkbox" id="op1" name="op1" value="sim">
+            <label for="op1">Sim</label><br>
+            <input type="checkbox" id="op2" name="op2" value="nao">
+            <label for="op2"> Nao</label><br><br> 
+        </div>
+
+        <div class="promocao">
+            <label for="opcao">Aceita os termos de uso</label><br><br>
+            <input type="checkbox" id="op1" name="op1" value="sim">
+            <label for="op1">Sim</label><br>
+            <input type="checkbox" id="op2" name="op2" value="nao">
+            <label for="op2"> Nao</label><br><br>
+        </div>
+
+
+        <button type="submit">Enviar</button>
+    </form>
+    <script>
+        const form = document.getElementById("cadastroForm");
+        const nome = document.getElementById("nome");
+        const email = document.getElementById("email");
+        const telefone = document.getElementById("telefone");
+        const rua = document.getElementById("rua");
+        const bairro = document.getElementById("bairro");
+        const cep = document.getElementById("cep");
+
+        const erroNome = document.getElementById("erroNome");
+        const erroEmail = document.getElementById("erroEmail");
+        const erroTelefone = document.getElementById("erroTelefone");
+        const erroRua = document.getElementById("erroRua");
+        const erroBairro = document.getElementById("erroBairro");
+        const erroCep = document.getElementById("erroCep");
+
+
+        function validarNome() {
+      if (nome.value.trim().length <= 3) {
+        erroNome.textContent = "Nome deve ter pelo menos 3 caracteres.";
+        erroNome.style.display = "block";
+        return false;
+      }
+      erroNome.style.display = "none";
+      return true;
+    }
+
+        function validarEmail() {
+      const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!regex.test(email.value.trim())) {
+        erroEmail.textContent = "Digite um email válido.";
+        erroEmail.style.display = "block";
+        return false;
+      }
+      erroEmail.style.display = "none";
+      return true;
+    }
+
+        function validarTelefone() {
+      const regex = /^[0-9]{12}$/;
+      if (!regex.test(telefone.value.trim())) {
+        erroTelefone.textContent = "Telefone deve conter 12 números (DDD + número).";
+        erroTelefone.style.display = "block";
+        return false;
+      }
+      erroTelefone.style.display = "none";
+      return true;
+    }
+
+        function validarRua() {
+      if (rua.value.trim() === "") {
+        erroRua.textContent = "Rua não pode ficar vazia.";
+        erroRua.style.display = "block";
+        return false;
+      }
+      erroRua.style.display = "none";
+      return true;
+    }
+
+    function validarBairro(){
+        if(bairro.value.trim()===""){
+            erroBairro.textContent= "coloque o nome do Bairro";
+            erroBairro.style.display="block";
+            return false;
+        }
+
+        erroBairro.style.display ="none";
+        return true;
+    }
+
+    function validarCep() {
+      const regex = /^[0-9]{5}-[0-9]{3}$/;
+      if (!regex.test(cep.value.trim())) {
+        erroCep.textContent = "CEP deve estar no formato 00000-000.";
+        erroCep.style.display = "block";
+        return false;
+      }
+      erroCep.style.display = "none";
+      return true;
+    }
+
+    nome.addEventListener("input", validarNome);
+    email.addEventListener("input", validarEmail);
+    telefone.addEventListener("input", validarTelefone);
+    bairro.addEventListener("input", validarBairro);
+    rua.addEventListener("input", validarRua);
+    cep.addEventListener("input", validarCep);
+    
+    
+    form.addEventListener("submit", function(e) {
+      if (!validarNome() || !validarEmail() || !validarTelefone() || 
+          !validarRua() || !validarBairro() || !validarCep()) {
+        e.preventDefault();
+      }
+    });
+
+    </script>
+
+</body>
+</html>

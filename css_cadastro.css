@@ -1,0 +1,160 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+Body{
+    background-color: #f9f9f9;
+    font-size:1rem;
+    color:#fff;
+}
+
+
+h1{
+    text-align: center;
+    color:black;
+    font-size:2rem;
+}
+form {
+    border: 0.3rem solid #000;
+    max-width: 50rem;
+    margin: auto;
+    background-color: #fff;
+    padding: 2vh;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+label {
+    font-weight: bold;
+    font-size: 1.25rem;
+    display: block;
+    margin-bottom: 0.6rem;
+    color: black;
+    text-align: center;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1.5rem;
+    border-radius: 0.4rem;
+    background-color:#FFEFD5;
+    font-size:1rem;
+}
+.nascimento{
+    display:flex;
+    flex-direction: column;
+    
+}
+
+.nascimento input[type="date"]{
+    text-align: center;
+    background-color:#FFEFD5;
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1.5rem;
+    border-radius: 0.4rem;
+}
+
+.numero{
+    display: flex;
+    flex-direction: column;
+
+}
+.numero input[type="number"]{
+    text-align: center;
+    background-color:#FFEFD5;
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1.5rem;
+    border-radius: 0.4rem;
+}
+
+.preferencia {
+    display:flex;
+    flex-direction: column;
+}
+
+.promocao{
+    display:flex;
+    flex-direction: row;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2vh;
+}
+
+button {
+    width: 100%;
+    padding: 1rem;
+    background-color: #ffcc00;
+    color: #333;
+    border: none;
+    border-radius: 0.6rem;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #333;
+    color:#fff;
+}
+
+button:active{
+    transform: translate(0.2rem)
+}
+
+
+@media (max-width: 48em) { /* ~768px */
+    form {
+        max-width: 90%;
+        padding: 1.5rem;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    label {
+        font-size: 1.1rem;
+    }
+
+    button {
+        font-size: 0.95rem;
+    }
+
+    .promocao {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+/* Celulares */
+@media (max-width: 30em) { /* ~480px */
+    form {
+        padding: 1rem;
+        border-width: 0.4rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    label {
+        font-size: 1rem;
+    }
+
+    input, select, textarea, button {
+        font-size: 0.9rem;
+        padding: 0.7rem;
+    }
+
+    .promocao {
+        gap: 0.6rem;
+    }
+}

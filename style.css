@@ -1,0 +1,174 @@
+
+/* ======== RESET BÁSICO ======== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #f9f9f9;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* ======== CABEÇALHO ======== */
+#cabecalho-principal {
+    background: #333;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    flex-wrap: wrap;
+}
+
+.conteiner_logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-imagem {
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    border-radius: 50%;
+}
+
+.logo-texto h2 {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.abc ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.abc ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.abc ul li a:hover {
+    color: #ffcc00;
+}
+
+/* ======== PRODUTOS ======== */
+.produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 30px;
+}
+
+.produto {
+    background: #fff;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.produto:hover {
+    transform: translateY(-5px);
+}
+
+.produto img {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.contaador {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.contaador button {
+    padding: 5px 12px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    background: #333;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contaador button:hover {
+    background: #ffcc00;
+    color: #333;
+}
+
+.contador {
+    font-size: 18px;
+    font-weight: bold;
+    color: #444;
+}
+
+/* ======== BOTÕES PRODUTO ======== */
+.botoes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.botoes button {
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #ffcc00;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botoes button:hover {
+    background: #333;
+    color: #fff;
+}
+
+/* ======== CARRINHO ======== */
+.carrinho {
+    background: #fff;
+    margin: 30px auto;
+    padding: 20px;
+    max-width: 500px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.carrinho h3 {
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.carrinho button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background: crimson;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.carrinho button:hover {
+    background: darkred;
+}
+

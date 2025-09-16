@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forms feedback</title>
+    <link rel="stylesheet" href="css_feedback.css">
+
+</head>
+<body>
+    <h1>Formulário de Feedback</h1>
+    <form>
+        <label for="nome">nome:</label><br><br>
+        <input type="text" id="nome"><br><br>
+        <div class="erro" id="erroNome"></div>
+
+        <label for="email">email:</label><br><br>
+        <input type="email" id="email"><br><br>
+        <div class="erro" id="erroEmail"></div>
+
+        <label for="produto">produto/serviço:</label><br><br>      
+        <select name="produto" id="produto" form="produto">
+            <option value="pao">🥖 Pães tradicionais</option>
+            <option value="reclamacao">🍰 Doces e bolos</option>
+            <option value="sugestao">🥐 Salgados</option>
+            <option value="pao">👥 Atendimento</option>
+            <option value="reclamacao">🏠 Ambiente</option>
+            <option value="sugestao">💲 Preços</option>
+
+        </select> <br><br>
+
+        <div class="selecao">
+            <label for="tamanho">avaliação geral:</label><br><br>
+            <input type="radio" id="pequeno" name="tamanho" value="pequeno">
+            <label for="pequeno">🌟 Excelente</label><br>
+            <input type="radio" id="medio" name="tamanho" value="medio">
+            <label for="medio">👍 Bom</label><br>
+            <input type="radio" id="grande" name="tamanho" value="grande">
+            <label for="grande">😐 Regular</label><br>
+            <input type="radio" id="pequeno" name="tamanho" value="pequeno">
+            <label for="pequeno">👎 Ruim</label><br><br>
+        </div>
+
+  
+
+
+        <label for="mensagem">comentario:</label><br><br>
+        <textarea id="comentario" name="mensagem" rows="5" cols="50" maxlength="300" placeholder="Escreva aqui seu comentario..." required></textarea><br><br>
+        <div class="contador" id="contadorMensagem">0 / 300</div>
+
+        <div class="recomenda">
+            <label for="opcao">Recomenda?:</label><br><br>
+            <input type="checkbox" id="op1" name="op1" value="sim">
+            <label for="op1">Sim</label><br>
+            <input type="checkbox" id="op2" name="op2" value="nao">
+            <label for="op2"> Nao</label><br><br>
+        </div>
+
+        <div class="autoriza">
+            <label for="opcao">autoriza publicar?:</label><br><br>
+            <input type="checkbox" id="op1" name="op1" value="sim">
+            <label for="op1">Sim</label><br>
+            <input type="checkbox" id="op2" name="op2" value="nao">
+           <label for="op2"> Nao</label><br><br>
+        </div>
+        <button type="submit">Enviar</button>
+
+    </form>
+
+    <script>
+        const nome = document.getElementById("nome");
+        const email = document.getElementById("email");
+
+        const erroNome = document.getElementById("erroNome");
+        const erroEmail = document.getElementById("erroEmail");
+
+            function validarNome() {
+        if (nome.value.trim().length <= 3) {
+            erroNome.textContent = "Nome deve ter pelo menos 3 caracteres.";
+            erroNome.style.display = "block";
+            return false;
+        }
+              erroNome.style.display = "none";
+      return true;
+    }
+
+        function validarEmail() {
+      const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!regex.test(email.value.trim())) {
+        erroEmail.textContent = "Digite um email válido.";
+        erroEmail.style.display = "block";
+        return false;
+      }
+      erroEmail.style.display = "none";
+      return true;
+    }
+
+    nome.addEventListener("input", validarNome);
+    email.addEventListener("input", validarEmail);
+
+
+    document.querySelector("form").addEventListener("submit", function(e) {
+  if (!validarNome() || !validarEmail()) {
+    e.preventDefault(); // bloqueia envio
+  }
+});
+
+    comentario.addEventListener("input", () => {
+      contadorMensagem.textContent = `${comentario.value.length} / ${comentario.maxLength}`;
+    });
+
+    </script>
+
+</body>
+</html>

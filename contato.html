@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forms Contato</title>
+    <link rel="stylesheet" href="css_contato.css">
+</head>
+<body>
+    <h1>Formulário de Contato Geral</h1>
+    <form>
+
+            <div class="nome">
+                <label for="nome">nome:</label><br><br>
+                <input type="text" id="nome" required><br><br>
+                <div class="erro" id="erroNome"></div>
+            </div>
+            
+            <div class="email">
+                <label for="email">email:</label><br><br>
+                <input type="email" id="email" required><br><br>
+                <div class="erro" id="erroEmail"></div>
+            </div>
+
+            <div class="telefone">
+                <label for="telefone">Telefone:</label><br><br>
+                <input type="tel" id="telefone" pattern="[0-9]{12}"><br><br>
+                <div class="erro" id="erroTelefone"></div>
+            </div>
+
+            <label for="assunto">Assunto:</label>
+            <select name="assunto" id="assunto" form="tipo">
+                <option value="geral">ℹ️ Informações gerais</option>
+                <option value="reclamacao">⚠️ Reclamação</option>
+                <option value="sugestao">💡 Sugestão</option>
+                <option value="elogio">🌟 Elogio</option>
+                <option value="especial">🎂 Pedido especial</option>
+                <option value="outro">❓ Outros</option>
+            </select> <br><br>
+
+
+            <div class="mensagem">
+                <label for="mensagem">Mensagem:</label><br><br>
+                <textarea id="comentario" name="mensagem" rows="5" cols="50" maxlength="300" placeholder="Escreva aqui sua mensagem..." required></textarea><br><br>
+                <div class="contador" id="contadorMensagem">0 / 300</div>
+
+                <button type="submit">Enviar</button>
+            </div>
+
+    </form>
+
+    <script>
+        const nome = document.getElementById("nome");
+        const email = document.getElementById("email");
+        const telefone = document.getElementById("telefone");
+        const form = document.getElementById("cadastroForm");
+
+        const erroNome = document.getElementById("erroNome");
+        const erroEmail = document.getElementById("erroEmail");
+        const erroTelefone = document.getElementById("erroTelefone");
+
+            function validarNome() {
+        if (nome.value.trim().length <= 3) {
+            erroNome.textContent = "Nome deve ter pelo menos 3 caracteres.";
+            erroNome.style.display = "block";
+            return false;
+        }
+              erroNome.style.display = "none";
+      return true;
+    }
+
+        function validarEmail() {
+      const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!regex.test(email.value.trim())) {
+        erroEmail.textContent = "Digite um email válido.";
+        erroEmail.style.display = "block";
+        return false;
+      }
+      erroEmail.style.display = "none";
+      return true;
+    }
+
+
+        function validarTelefone() {
+      const regex = /^[0-9]{12}$/;
+      if (!regex.test(telefone.value.trim())) {
+        erroTelefone.textContent = "Telefone deve conter 12 números (DDD + número).";
+        erroTelefone.style.display = "block";
+        return false;
+      }
+      erroTelefone.style.display = "none";
+      return true;
+
+    }
+
+    comentario.addEventListener("input", () => {
+      contadorMensagem.textContent = `${comentario.value.length} / ${comentario.maxLength}`;
+    });
+
+
+    nome.addEventListener("input", validarNome);
+    email.addEventListener("input", validarEmail);
+    telefone.addEventListener("input", validarTelefone);
+
+        form.addEventListener("submit", function(e) {
+      if (!validarNome() || !validarEmail() || !validarTelefone() || 
+          !validarRua() || !validarBairro() || !validarCep()) {
+        e.preventDefault();
+      }
+    });
+
+    </script>
+
+</body>
+</html>
